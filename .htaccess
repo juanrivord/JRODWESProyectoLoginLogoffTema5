@@ -7,3 +7,7 @@ Options -Indexes
 ErrorDocument 404 /webroot/error/error404.html
 
 ErrorDocument 403 /webroot/error/error403.html
+
+# PHP funciona con FastCGI (PHP-FPM): se le pasa la cabecera Authorization
+# para que $_SERVER['PHP_AUTH_USER'] y $_SERVER['PHP_AUTH_PW'] tengan valor
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
