@@ -1,7 +1,24 @@
 <?php
+/**
+ * Proyecto Login Logoff Tema 5 - Inicio publico de la aplicacion.
+ *
+ * Pagina de entrada de la aplicacion. Permite elegir el idioma (guardado en una cookie
+ * durante una semana) y acceder al login o al registro de un nuevo usuario.
+ *
+ * @author Juan Rivera Ordóñez
+ * @since 09/11/2026
+ * @version Última revisión: 03/12/2026
+ */
 
-$weekTime = 7 * 24 * 60 * 60; // 604800 segundos son una semana
-$idiomasValidos = ['es/ES', 'en/GB', 'pt/PT'];
+// ------------------------------------------------------------------
+// DECLARACION E INICIALIZACION DE VARIABLES
+// ------------------------------------------------------------------
+$weekTime = 7 * 24 * 60 * 60; // 604800 segundos son una semana (duracion de la cookie de idioma)
+$idiomasValidos = ['es/ES', 'en/GB', 'pt/PT']; // Idiomas que admite la aplicacion, el primero es el idioma por defecto
+
+// ------------------------------------------------------------------
+// GESTION DE LA COOKIE DE IDIOMA
+// ------------------------------------------------------------------
 
 // Si se ha pulsado una bandera, guardamos el idioma elegido en la cookie
 if (isset($_REQUEST['idioma']) && in_array($_REQUEST['idioma'], $idiomasValidos)) {
@@ -17,11 +34,19 @@ if (!isset($_COOKIE['idioma'])) {
     exit;
 }
 
+$idioma = $_COOKIE['idioma']; // Idioma actual guardado en la cookie, se usa para marcar la bandera activa
+
+// ------------------------------------------------------------------
+// NAVEGACION: BOTONES DE LOGIN Y REGISTRO
+// ------------------------------------------------------------------
+
+// Comprueba si el boton iniciar sesion fue pulsado
 if (isset($_REQUEST['btnLogin'])) {
     header("Location: ./codigoPHP/login.php");
     exit;
 }
 
+// Comprueba si el boton registrarse fue pulsado
 if (isset($_REQUEST['btnSignIn'])) {
     header("Location: ./codigoPHP/registro.php");
     exit;
@@ -74,6 +99,7 @@ if (isset($_REQUEST['btnSignIn'])) {
     <header id="inicio">
         <h1>Proyecto Login Logoff Tema 5</h1>
 
+        <!-- Selector de idioma: la bandera del idioma actual se marca con la clase "activo" -->
         <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" class="idiomas">
             <button type="submit" name="idioma" value="es/ES" class="<?php echo $idioma === 'es/ES' ? 'activo' : '' ?>"><img src="./webroot/images/ES.png"
                     alt="imagen bandera españa" /></button>
@@ -87,6 +113,7 @@ if (isset($_REQUEST['btnSignIn'])) {
     </header>
     <main>
 
+        <!-- Botones de acceso a la aplicacion -->
         <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" name="formulario" novalidate>
             <button name="btnLogin" class="btn btn-login"><span>Iniciar Sesion</span></button>
             <button name="btnSignIn" class="btn btn-signin"><span>Registrarse</span></button>
@@ -98,7 +125,7 @@ if (isset($_REQUEST['btnSignIn'])) {
     <footer>
         <address>
             <p>&copy; 2025-2026 <span><a href="../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
-            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5 " target="_blank"><img
+            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img
                     src="./webroot/images/github.png" alt="Imagen de github"></a>
         </address>
     </footer>

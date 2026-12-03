@@ -1,8 +1,13 @@
 <?php
 /**
+ * Proyecto Login Logoff Tema 5 - Editar perfil.
+ *
+ * Permite al usuario conectado modificar su descripcion (nombre y apellidos), ir a cambiar
+ * su contraseña o eliminar su cuenta. El codigo de usuario y el perfil se muestran bloqueados.
+ *
  * @author Juan Rivera Ordóñez
  * @since 12/11/2026
- * Proyecto Tema 5 - Inicio de sesion y cierre de sesion
+ * @version Última revisión: 03/12/2026
  */
 
 //Iniciamos la sesion
@@ -13,6 +18,10 @@ if (!isset($_SESSION['usuarioJRODWESLoginLogoffTema5'])) {
     header("Location: login.php");
     exit;
 }
+
+// ------------------------------------------------------------------
+// NAVEGACION: BOTONES DE LA PAGINA
+// ------------------------------------------------------------------
 
 // comprueba si el boton cerrar sesion fue pulsado
 if (isset($_REQUEST['btnCerrarSesion'])) {
@@ -33,10 +42,14 @@ if (isset($_REQUEST['btnCancelar'])) {
     exit();
 }
 
-$aUsuario = $_SESSION['usuarioJRODWESLoginLogoffTema5'];
+$aUsuario = $_SESSION['usuarioJRODWESLoginLogoffTema5']; // Array con los datos del usuario conectado
 
-require_once '../config/configDBPDO.php';
-require_once '../core/231018libreriaValidacion.php';
+require_once '../config/configDBPDO.php'; // Constantes de conexion a la base de datos (HOST, USER, PASSWORD)
+require_once '../core/231018libreriaValidacion.php'; // Libreria de validacion de formularios
+
+// ------------------------------------------------------------------
+// ELIMINAR CUENTA
+// ------------------------------------------------------------------
 
 // comprueba si el boton eliminar cuenta fue pulsado
 // (antes el usuario ha aceptado el mensaje de seguridad del navegador)
@@ -44,7 +57,7 @@ if (isset($_REQUEST['btnEliminarCuenta'])) {
 
     try {
 
-        $miDB = new PDO(HOST, USER, PASSWORD);
+        $miDB = new PDO(HOST, USER, PASSWORD); // Conexion PDO con la base de datos
 
         $deleteUsuario = $miDB->prepare("DELETE FROM T01_Usuario
              WHERE T01_CodUsuario = :usuario");
@@ -75,11 +88,16 @@ $entradaOK = true; // Variable que nos indica que todo va bien
 //Array donde recogemos los mensajes de error
 $aError = ['descripcion' => ""];
 
-// Comprueba si el boton login fue pulsado
+// ------------------------------------------------------------------
+// VALIDACION DEL FORMULARIO
+// ------------------------------------------------------------------
+
+// Comprueba si el boton aplicar cambios fue pulsado
 if (isset($_REQUEST["btnAplicar"])) {
     // Validar Entrada
     $aError["descripcion"] = validacionFormularios::comprobarAlfaNumerico($_REQUEST["descUsuario"] ?? '', 100, 1, 1);
 
+    // Si hay algun mensaje de error, la entrada no es correcta
     foreach ($aError as $value) {
         if (!empty($value)) {
             $entradaOK = false;
@@ -91,13 +109,17 @@ if (isset($_REQUEST["btnAplicar"])) {
 else {
     $entradaOK = false;
 }
-// si los datos estan bien,
-// comprueba si el usuario existe en la base de datos
+
+// ------------------------------------------------------------------
+// TRATAMIENTO: ACTUALIZACION DE LA DESCRIPCION
+// ------------------------------------------------------------------
+
+// si los datos estan bien, actualizamos la descripcion del usuario
 if ($entradaOK) {
 
     try {
 
-        $miDB = new PDO(HOST, USER, PASSWORD);
+        $miDB = new PDO(HOST, USER, PASSWORD); // Conexion PDO con la base de datos
 
         $updateDescripcion = $miDB->prepare("UPDATE T01_Usuario
              SET T01_DescUsuario = :descUsuario
@@ -108,6 +130,7 @@ if ($entradaOK) {
             ':usuario' => $aUsuario['T01_CodUsuario']
         ]);
 
+        // Actualizamos tambien el usuario guardado en la sesion
         $aUsuario['T01_DescUsuario'] = $_REQUEST['descUsuario'];
         $_SESSION['usuarioJRODWESLoginLogoffTema5'] = $aUsuario;
 
@@ -124,23 +147,25 @@ if ($entradaOK) {
     }
 
 }
-// Mostrar Login
+// Mostrar formulario
 
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Programa</title>
     <link rel="stylesheet" href="../webroot/css/style.css">
 </head>
-<header id="inicio">
-    <h1>Proyecto Login Logoff Tema 5</h1>
-    <h2>Editar Perfil</h2>
-</header>
 
 <body>
+    <header id="inicio">
+        <h1>Proyecto Login Logoff Tema 5</h1>
+        <h2>Editar Perfil</h2>
+    </header>
+
     <main>
 
         <h2>Bienvenido <strong><?php echo $_SESSION['usuarioJRODWESLoginLogoffTema5']['T01_DescUsuario']; ?></strong>
@@ -154,15 +179,15 @@ if ($entradaOK) {
 
             <br>
 
-            <label for="usuario">Nombre y Apellidos:</label>
-            <input type="text" id="usuario" name="descUsuario"
+            <label for="descUsuario">Nombre y Apellidos:</label>
+            <input type="text" id="descUsuario" name="descUsuario"
                 value="<?php echo $_REQUEST['descUsuario'] ?? $aUsuario['T01_DescUsuario']; ?>">
             <span style="color:red;"><?php echo $aError['descripcion']; ?></span>
 
             <br>
 
-            <label for="usuario">Tipo de usuario:</label>
-            <input type="text" id="usuario" class="inputBloqueado" value="<?php echo $aUsuario['T01_Perfil']; ?>"
+            <label for="perfil">Tipo de usuario:</label>
+            <input type="text" id="perfil" class="inputBloqueado" value="<?php echo $aUsuario['T01_Perfil']; ?>"
                 readonly>
 
             <br>
@@ -188,15 +213,16 @@ if ($entradaOK) {
 
     </main>
 
+    <footer>
+        <address>
+            <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
+            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img
+                    src="../webroot/images/github.png" alt="Imagen de github"></a>
+            <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png"
+                    alt="Imagen de una casita"></a>
+        </address>
+    </footer>
+
 </body>
-<footer>
-    <address>
-        <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
-        <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img
-                src="../webroot/images/github.png" alt="Imagen de github"></a>
-        <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png"
-                alt="Imagen de una casita"></a>
-    </address>
-</footer>
 
 </html>
