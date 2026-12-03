@@ -1,8 +1,13 @@
 <?php
 /**
+ * Proyecto Login Logoff Tema 5 - Mantenimiento de departamentos.
+ *
+ * Buscador de departamentos por descripcion. Muestra en una tabla los departamentos
+ * encontrados con sus fechas en formato español y el volumen de negocio en euros.
+ *
  * @author Juan Rivera Ordóñez
  * @since 23/11/2026
- * Proyecto Tema 5 - Inicio de sesion y cierre de sesion
+ * @version Última revisión: 03/12/2026
  */
 
 //Recuperamos la sesion
@@ -22,9 +27,10 @@ if (isset($_REQUEST['btnVolver'])) {
 
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Programa</title>
         <link rel="stylesheet" href="../webroot/css/style.css">
         <style>
@@ -41,14 +47,14 @@ if (isset($_REQUEST['btnVolver'])) {
                     font-weight: bold;
                 }
             }
-            
+
         </style>
     </head>
-    <header id="inicio">
-        <h1>Proyecto Login Logoff Tema 5</h1>
-        <h2>Mantenimiento de departamentos</h2>
-    </header>
     <body>
+        <header id="inicio">
+            <h1>Proyecto Login Logoff Tema 5</h1>
+            <h2>Mantenimiento de departamentos</h2>
+        </header>
         <main>
         <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" name="formulario" class="volver" novalidate>
             <input type="submit" name="btnVolver" id="volver" value="Volver"/>
@@ -70,12 +76,17 @@ if (isset($_REQUEST['btnVolver'])) {
             $aRespuesta = [
                 'departamentoABuscar' => ""];
 
+            // ------------------------------------------------------------------
+            // VALIDACION DEL FORMULARIO
+            // ------------------------------------------------------------------
+
             // Comprueba si el formulario se a enviado
             if (isset($_REQUEST["enviar"])) {
                 // Validar Entrada
-    
+
                 $aError["departamentoABuscar"] = validacionFormularios::comprobarAlfabetico($_REQUEST["departamentoABuscar"],50,1,0);
 
+                // Si hay algun mensaje de error, la entrada no es correcta
                 foreach ($aError as $value) {
                     if (!empty($value)) $entradaOK = false;
                 }
@@ -88,6 +99,7 @@ if (isset($_REQUEST['btnVolver'])) {
 
             ?>
 
+            <!-- Formulario de busqueda (el campo es opcional: vacio muestra todos los departamentos) -->
             <div class="buscador">
                     <form action="<?php echo $_SERVER["PHP_SELF"]; ?>" method="post" novalidate>
                         <label for="departamentoABuscar" class="titulo-busqueda">Mantenimiento de Departamentos</label><br>
@@ -96,27 +108,31 @@ if (isset($_REQUEST['btnVolver'])) {
                         <span class="error"><?php echo $aError['departamentoABuscar']; ?></span>
 
                         <button type="submit" name="enviar">Buscar</button>
-                    </form>  
+                    </form>
                 </div>
 
             <?php
+
+            // ------------------------------------------------------------------
+            // TRATAMIENTO: CONSULTA Y LISTADO DE DEPARTAMENTOS
+            // ------------------------------------------------------------------
 
             if ($entradaOK) { // La entrada está bien, se conecta a la base de datos
 
             //Cargar la variable $aRespuestas y tratamiento de datos OK
             $aRespuesta["departamentoABuscar"] = $_REQUEST["departamentoABuscar"];
-             
+
         // Comienza la conexión de base de datos con gestion de extensiones
-        try{ 
+        try{
             $miDB = new PDO(HOST,USER,PASSWORD); // Conexión PDO
 
 
-            // Construccion de la sentencia SQL concatenando  
+            // Construccion de la sentencia SQL concatenando
             $listaDepartamentos = $miDB->query("select * from T02_Departamento where T02_DescDepartamento like '%" . $aRespuesta['departamentoABuscar'] . "%'");
 
-            
+
              if ($listaDepartamentos->rowCount() > 0) {
-                            
+
                             echo '<table class="tabla-departamentos" style="margin: 15px auto;">';
                             echo '<thead>';
                             echo '<tr>';
@@ -128,7 +144,8 @@ if (isset($_REQUEST['btnVolver'])) {
                             echo '</tr>';
                             echo '</thead>';
                             echo '<tbody>';
-                            
+
+                            // Recorrido de los departamentos encontrados, cada fila es un objeto $oDepartamento
                             while ($oDepartamento = $listaDepartamentos->fetchObject()) {
                                 echo '<tr>';
                                 echo '<td class="texto-centro"><b>' . $oDepartamento->T02_CodDepartamento . '</b></td>';
@@ -150,28 +167,29 @@ if (isset($_REQUEST['btnVolver'])) {
                                 }
                                 echo '</tr>';
                             }
-                            
+
                             echo '</tbody>';
-                            echo '</table>';                                                  
-                        } 
-            
+                            echo '</table>';
+                        }
+
             } catch (PDOException $e) {
                 echo "ERROR: ".$e->getMessage()."<br/>";
             } finally{
                 unset($miDB);
             }
-                    
-            }  
+
+            }
             ?>
-       
+
 
         </main>
+
+        <footer>
+            <address>
+                <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
+                <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
+                <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
+            </address>
+        </footer>
     </body>
-    <footer>
-        <address>
-            <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
-            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
-            <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
-        </address>
-    </footer>
 </html>

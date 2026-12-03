@@ -1,8 +1,13 @@
 <?php
 /**
+ * Proyecto Login Logoff Tema 5 - Inicio privado.
+ *
+ * Pagina principal del area privada. Saluda al usuario en el idioma guardado en la cookie
+ * y da acceso a detalle, departamentos, editar perfil y cerrar sesion.
+ *
  * @author Juan Rivera Ordóñez
  * @since 12/11/2026
- * Proyecto Tema 5 - Inicio de sesion y cierre de sesion
+ * @version Última revisión: 03/12/2026
  */
 
 //Iniciamos la sesion
@@ -13,6 +18,10 @@ if (!isset($_SESSION['usuarioJRODWESLoginLogoffTema5'])) {
     header("Location: login.php");
     exit;
 }
+
+// ------------------------------------------------------------------
+// NAVEGACION: BOTONES DEL AREA PRIVADA
+// ------------------------------------------------------------------
 
 // comprueba si el boton cerrar sesion fue pulsado
 if (isset($_REQUEST['btnCerrarSesion'])) {
@@ -33,7 +42,7 @@ if (isset($_REQUEST['btnEditarPerfil'])) {
     exit();
 }
 
-// comprueba si el boton editar perfil fue pulsado
+// comprueba si el boton departamentos fue pulsado
 if (isset($_REQUEST['btnDepartamentos'])) {
     header("Location: ./mtoDepartamentos.php");
     exit();
@@ -41,22 +50,23 @@ if (isset($_REQUEST['btnDepartamentos'])) {
 
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Programa</title>
         <link rel="stylesheet" href="../webroot/css/style.css">
     </head>
-    <header id="inicio">
-        <h1>Proyecto Login Logoff Tema 5</h1>
-        <h2>Inicio Privado</h2>
-    </header>
     <body>
+        <header id="inicio">
+            <h1>Proyecto Login Logoff Tema 5</h1>
+            <h2>Inicio Privado</h2>
+        </header>
         <main>
 
-        <?php 
-        
-        $nombre = $_SESSION['usuarioJRODWESLoginLogoffTema5']['T01_DescUsuario'];
+        <?php
+
+        $nombre = $_SESSION['usuarioJRODWESLoginLogoffTema5']['T01_DescUsuario']; // Nombre y apellidos del usuario conectado
 
         // Saludo segun el idioma guardado en la cookie (español por defecto)
         switch ($_COOKIE['idioma'] ?? 'es/ES') {
@@ -72,10 +82,8 @@ if (isset($_REQUEST['btnDepartamentos'])) {
 
         ?>
 
-        
-        
-
-         <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" name="formulario" novalidate>
+        <!-- Botones de navegacion del area privada -->
+        <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST" name="formulario" novalidate>
 
             <input type="submit" name="btnDetalle" class="btn" value="Detalles"/>
             <input type="submit" name="btnDepartamentos" class="btn" value="Departamentos"/>
@@ -84,16 +92,14 @@ if (isset($_REQUEST['btnDepartamentos'])) {
 
         </form>
 
-        
-
         </main>
-    
+
+        <footer>
+            <address>
+                <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
+                <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
+                <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
+            </address>
+        </footer>
     </body>
-    <footer>
-        <address>
-            <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
-            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
-            <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
-        </address>
-    </footer>
 </html>

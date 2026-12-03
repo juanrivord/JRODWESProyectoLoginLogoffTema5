@@ -1,12 +1,24 @@
 <?php
+/**
+ * Proyecto Login Logoff Tema 5 - Registro de usuario.
+ *
+ * Formulario de alta de un nuevo usuario. Valida los datos, comprueba que el codigo de usuario
+ * no exista ya en la base de datos, inserta el usuario, lo guarda en la sesion y lo
+ * redirige al inicio privado.
+ *
+ * @author Juan Rivera Ordóñez
+ * @since 16/11/2026
+ * @version Última revisión: 03/12/2026
+ */
+
 // comprueba si el boton cancelar fue pulsado
 if (isset($_REQUEST['cancelar'])) {
     // encaso de que si, vuelve al indice
     header("Location: ../indexProyectoLoginLogoffTema5.php");
     exit;
 }
-require_once '../config/configDBPDO.php';
-require_once '../core/231018libreriaValidacion.php';
+require_once '../config/configDBPDO.php'; // Constantes de conexion a la base de datos (HOST, USER, PASSWORD)
+require_once '../core/231018libreriaValidacion.php'; // Libreria de validacion de formularios
 //Inicializacion de variables
 $entradaOK = true; // Variable que nos indica que todo va bien
 //Array donde recogemos los mensajes de error
@@ -15,6 +27,10 @@ $aError = [
     'contrasena' => "",
     'descripcion' => ""
 ];
+
+// ------------------------------------------------------------------
+// VALIDACION DEL FORMULARIO
+// ------------------------------------------------------------------
 
 // Comprueba si el boton crear fue pulsado
 if (isset($_REQUEST["crearUsuario"])) {
@@ -37,6 +53,7 @@ if (isset($_REQUEST["crearUsuario"])) {
         $aError['password'] = "El password no puede contener espacios en blanco.";
     }
 
+    // Si hay algun mensaje de error, la entrada no es correcta
     foreach ($aError as $value) {
         if (!empty($value)) {
             $entradaOK = false;
@@ -46,7 +63,7 @@ if (isset($_REQUEST["crearUsuario"])) {
     // comprobar que el nombre del usuario no exista en la bases de datos
     try {
 
-        $miDB = new PDO(HOST, USER, PASSWORD);
+        $miDB = new PDO(HOST, USER, PASSWORD); // Conexion PDO con la base de datos
 
         $sqlSelect = <<<sql
         SELECT * FROM T01_Usuario
@@ -75,6 +92,10 @@ if (isset($_REQUEST["crearUsuario"])) {
     $entradaOK = false;
 }
 
+// ------------------------------------------------------------------
+// TRATAMIENTO: ALTA DEL USUARIO EN LA BASE DE DATOS
+// ------------------------------------------------------------------
+
 // si los datos estan bien,
 if ($entradaOK) {
     //Inicia la sesion
@@ -85,6 +106,7 @@ if ($entradaOK) {
     INSERT INTO T01_Usuario (T01_CodUsuario, T01_Password, T01_DescUsuario, T01_FechaHoraUltimaConexion, T01_NumConexiones, T01_Perfil)
     VALUES (:usuario, SHA2(:contrasena, 256), :descripcion, NOW(), 1, 'usuario')
     sql);
+    // La contraseña se guarda como SHA2(usuario + contraseña)
     $insertarUsuario->execute([
         ':usuario' => $_REQUEST["usuario"],
         ':contrasena' => $_REQUEST["usuario"] . $_REQUEST["contrasena"],
@@ -97,7 +119,7 @@ if ($entradaOK) {
     ]);
 
     //recogemos usuario
-    $aUsuario = $selectUsuario->fetch();
+    $aUsuario = $selectUsuario->fetch(); // Array con los datos del usuario recien creado
     // Guardamos en la sesion los datos requeridos para la vista privada
     $_SESSION['usuarioJRODWESLoginLogoffTema5'] = $aUsuario;
 
@@ -109,11 +131,11 @@ if ($entradaOK) {
 //Cerramos conexion si la entrada es false
 unset($miDB);
 
-// Mostrar Login
+// Mostrar formulario de registro
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -182,12 +204,12 @@ unset($miDB);
     </main>
 
     <footer>
-    <address>
-        <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
-        <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
-        <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
-    </address>
-</footer>
+        <address>
+            <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
+            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
+            <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
+        </address>
+    </footer>
 
 </body>
 

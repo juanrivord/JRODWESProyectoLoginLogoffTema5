@@ -1,14 +1,26 @@
 <?php
-/*
- * Juan Rivera Ordoñez
+/**
+ * Proyecto Login Logoff Tema 5 - Configuracion de acceso a la base de datos.
+ *
  * Archivo de configuración de acceso a la base de datos MariaDB.
- * Permite alternar fácilmente entre el entorno de Casa y Clase.
+ * Permite alternar fácilmente entre el entorno de Explotacion, Clase, Maquina y Casa
+ * comentando y descomentando el bloque de constantes correspondiente.
+ *
+ * @author Juan Rivera Ordóñez
+ * @since 09/11/2026
+ * @version Última revisión: 03/12/2026
  */
 
+// Zona horaria de la aplicacion: si no es la de Madrid, la establecemos
 if (date_default_timezone_get()!="Europe/Madrid") date_default_timezone_set("Europe/Madrid");
 
 
-
+// ------------------------------------------------------------------
+// CONSTANTES DE CONEXION
+// HOST     -> DSN de PDO (servidor y nombre de la base de datos)
+// USER     -> usuario de la base de datos
+// PASSWORD -> contraseña del usuario de la base de datos
+// ------------------------------------------------------------------
 
 // CONF EXPLOTACION
 

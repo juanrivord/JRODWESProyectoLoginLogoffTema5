@@ -1,8 +1,13 @@
 <?php
 /**
+ * Proyecto Login Logoff Tema 5 - Detalle.
+ *
+ * Muestra el contenido de todas las variables superglobales y la informacion de phpinfo()
+ * sin que sus estilos modifiquen los de la pagina.
+ *
  * @author Juan Rivera Ordóñez
  * @since 12/11/2026
- * Proyecto Tema 5 - Inicio de sesion y cierre de sesion
+ * @version Última revisión: 03/12/2026
  */
 
 //Iniciamos la sesion
@@ -21,9 +26,10 @@ if (isset($_REQUEST['btnVolver'])) {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Detalle</title>
         <link rel="stylesheet" href="../webroot/css/style.css">
         <style>
@@ -40,14 +46,14 @@ if (isset($_REQUEST['btnVolver'])) {
                     font-weight: bold;
                 }
             }
-            
+
         </style>
     </head>
-    <header id="inicio">
-        <h1>Proyecto Login Logoff Tema 5</h1>
-        <h2>Detalles</h2>
-    </header>
     <body>
+        <header id="inicio">
+            <h1>Proyecto Login Logoff Tema 5</h1>
+            <h2>Detalles</h2>
+        </header>
 
         <main>
 
@@ -55,7 +61,7 @@ if (isset($_REQUEST['btnVolver'])) {
             <input type="submit" name="btnVolver" id="volver" value="Volver"/>
         </form>
 
-        <?php              
+        <?php
                 // RECORRIDO DE TODAS LAS SUPERGLOBALES CON FOREACH
                 echo "<h2>Recorrido de variables Superglobales</h2>";
 
@@ -71,7 +77,7 @@ if (isset($_REQUEST['btnVolver'])) {
                     '$_ENV'     => $_ENV
                 ];
 
-                // Recorrido del array
+                // Recorrido del array: $nombreSuperglobal es el nombre de la variable y $arraySuperglobal su contenido
                 foreach ($aSuperglobales as $nombreSuperglobal => $arraySuperglobal) {
                     echo "<h3>Contenido de $nombreSuperglobal</h3>";
 
@@ -79,16 +85,17 @@ if (isset($_REQUEST['btnVolver'])) {
                         echo "<table class='tabla-superglobales'>";
                         echo "<tr><th>Clave</th><th>Contenido</th></tr>";
 
+                        // Recorrido de cada superglobal: $nombre es la clave y $contenido su valor
                         foreach ($arraySuperglobal as $nombre => $contenido) {
                             echo "<tr>";
                             echo "<td style='width: 20%;'><strong>" . $nombre . "</strong></td>";
-                            
+
                             if (is_array($contenido)) {
                                 echo "<td><pre>" . print_r($contenido, true) . "</pre></td>";
                             } else {
                                 echo "<td>" . (string)$contenido . "</td>";
                             }
-                            
+
                             echo "</tr>";
                         }
                         echo "</table>";
@@ -96,7 +103,7 @@ if (isset($_REQUEST['btnVolver'])) {
                         echo "<div class='vacio'>La variable $nombreSuperglobal está vacía en este momento.</div>";
                     }
                 }
-                
+
                  // PHPINFO()
                 echo "<h2>Informacion de phpinfo</h2>";
                 echo "<p>Mediante la función <code>phpinfo()</code> se obtiene informacion detallada sobre la configuracion actual de PHP en el servidor.</p>";
@@ -107,7 +114,7 @@ if (isset($_REQUEST['btnVolver'])) {
                 // ob_start atrapa el html que genera el phpinfo
                 ob_start();
                 phpinfo();
-                $phpinfo = ob_get_clean();
+                $phpinfo = ob_get_clean(); // HTML completo generado por phpinfo()
 
                 // Extraigo el contenido de las etiquetas <body> unicamente
                 $phpinfo = preg_replace('%^.*<body>(.*)</body>.*$%ms', '$1', $phpinfo);
@@ -122,13 +129,13 @@ if (isset($_REQUEST['btnVolver'])) {
                 ?>
 
         </main>
-        
+
+        <footer>
+            <address>
+                <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
+                <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
+                <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
+            </address>
+        </footer>
     </body>
-    <footer>
-        <address>
-            <p>&copy; 2025-2026 <span><a href="../../index.html">Juan Rivera Ordoñez</a></span>- I.E.S. Los Sauces</p>
-            <a href="https://github.com/juanrivord/JRODWESProyectoLoginLogoffTema5" target="_blank"><img src="../webroot/images/github.png" alt="Imagen de github"></a>
-            <a href="../indexProyectoLoginLogoffTema5.php"><img src="../webroot/images/casita.png" alt="Imagen de una casita"></a>
-        </address>
-    </footer>
 </html>
